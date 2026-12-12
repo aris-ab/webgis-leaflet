@@ -8,7 +8,51 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <!-- 2. CSS WAJIB: #map harus punya height! -->
   <style>
+    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
     #map { height: 600px; width: 100%; }
+
+    /* Styling Popup */
+    .leaflet-popup-content-wrapper {
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    }
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      min-width: 220px;
+    }
+    .popup-card {
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color: #1e293b;
+      line-height: 1.45;
+    }
+    .popup-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .badge-poligon { background: #dbeafe; color: #1d4ed8; }
+    .badge-titik { background: #fee2e2; color: #b91c1c; }
+    .popup-title {
+      margin: 0 0 6px 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .popup-meta {
+      font-size: 12px;
+      color: #475569;
+      margin: 0 0 6px 0;
+    }
+    .popup-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: #334155;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 6px;
+    }
   </style>
 </head>
 <body>
@@ -30,8 +74,19 @@
       .then(r => r.json())
       .then(data => {
         L.geoJSON(data, {
-          style: { color: 'blue', weight: 2, fillOpacity: 0.3 },
-          onEachFeature: (f, layer) => layer.bindPopup(f.properties.nama)
+          style: { color: '#2563eb', weight: 2, fillOpacity: 0.25 },
+          onEachFeature: (f, layer) => {
+            const p = f.properties || {};
+            const html = `
+              <div class="popup-card">
+                ${p.kategori ? `<span class="popup-badge badge-poligon">${p.kategori}</span>` : ''}
+                <h4 class="popup-title">${p.nama || 'Area Poligon'}</h4>
+                ${p.luas_ha ? `<p class="popup-meta">Luas: <strong>${p.luas_ha} ha</strong></p>` : ''}
+                ${p.keterangan ? `<p class="popup-desc">${p.keterangan}</p>` : ''}
+              </div>
+            `;
+            layer.bindPopup(html);
+          }
         }).addTo(map);
       });
 
@@ -40,8 +95,20 @@
       .then(r => r.json())
       .then(data => {
         L.geoJSON(data, {
-          pointToLayer: (f, latlng) => L.circleMarker(latlng, { radius: 8, fillColor: 'red', color: '#fff', fillOpacity: 0.9 }),
-          onEachFeature: (f, layer) => layer.bindPopup(f.properties.nama)
+          pointToLayer: (f, latlng) => L.circleMarker(latlng, { radius: 8, fillColor: '#ef4444', color: '#fff', weight: 2, fillOpacity: 0.9 }),
+          onEachFeature: (f, layer) => {
+            const p = f.properties || {};
+            const { lat, lng } = layer.getLatLng();
+            const html = `
+              <div class="popup-card">
+                ${p.jenis ? `<span class="popup-badge badge-titik">${p.jenis}</span>` : ''}
+                <h4 class="popup-title">${p.nama || 'Lokasi Titik'}</h4>
+                <p class="popup-meta">Koordinat: <strong>${lat.toFixed(4)}, ${lng.toFixed(4)}</strong></p>
+                ${p.keterangan ? `<p class="popup-desc">${p.keterangan}</p>` : ''}
+              </div>
+            `;
+            layer.bindPopup(html);
+          }
         }).addTo(map);
       });
   </script>
