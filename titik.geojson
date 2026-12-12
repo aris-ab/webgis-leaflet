@@ -1,0 +1,77 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nama": "Sekolah Vokasi IPB (Kampus Cilibende)",
+        "jenis": "Pendidikan",
+        "keterangan": "Kampus utama Sekolah Vokasi IPB University di Kota Bogor."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.8089, -6.5902]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama": "Kampus IPB Baranangsiang",
+        "jenis": "Pendidikan",
+        "keterangan": "Kawasan kampus pascasarjana dan Botani Square Bogor."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.8135, -6.6015]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama": "Alun-Alun Kota Bogor",
+        "jenis": "Ruang Publik",
+        "keterangan": "Ruang terbuka publik di jantung Kota Bogor dekat Stasiun Bogor."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.7972, -6.5950]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama": "Kebun Raya Bogor",
+        "jenis": "Ruang Terbuka Hijau",
+        "keterangan": "Kawasan konservasi tumbuhan botani tertua di Asia Tenggara."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.7995, -6.6020]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama": "Stasiun Bogor",
+        "jenis": "Transportasi",
+        "keterangan": "Stasiun KRL Commuter Line utama di Kota Bogor."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.7902, -6.5956]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama": "RS PMI Bogor",
+        "jenis": "Kesehatan",
+        "keterangan": "Rumah sakit rujukan di Jalan Raya Pajajaran Kota Bogor."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.8058, -6.5988]
+      }
+    }
+  ]
+}

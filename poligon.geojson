@@ -1,0 +1,47 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nama": "Zona Pusat Kota & Kebun Raya",
+        "kategori": "Kawasan Konservasi & Publik",
+        "luas_ha": 185,
+        "keterangan": "Area inti Kota Bogor meliputi Kebun Raya, Istana, dan Alun-Alun."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [106.7880, -6.5910],
+            [106.8050, -6.5910],
+            [106.8050, -6.6075],
+            [106.7880, -6.6075],
+            [106.7880, -6.5910]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nama": "Zona Kampus & Pendidikan Vokasi",
+        "kategori": "Kawasan Pendidikan",
+        "luas_ha": 120,
+        "keterangan": "Area sekitar Kampus Sekolah Vokasi IPB Cilibende & Baranangsiang."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [106.8050, -6.5840],
+            [106.8180, -6.5840],
+            [106.8180, -6.6075],
+            [106.8050, -6.6075],
+            [106.8050, -6.5840]
+          ]
+        ]
+      }
+    }
+  ]
+}
